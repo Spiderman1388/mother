@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>تقدیم به بهترین مادر دنیا | هدیه‌ای از صمیم قلب</title>
+
+  <!-- Google Fonts: Vazirmatn (crisp modern Persian) & Noto Naskh Arabic / Gulzar (elegant literary serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration & Font Setup -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDF8F5',
+            cream: '#F7EFEA',
+            blush: '#E8A598',
+            blushDark: '#D48374',
+            plum: '#3D2329',
+            plumSoft: '#63434B',
+            sage: '#7A9A82',
+            sageDark: '#5B7B63',
+            gold: '#C89D54',
+            goldLight: '#E5C687',
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+            serif: ['Noto Naskh Arabic', 'Gulzar', 'serif'],
+            calligraphy: ['Gulzar', 'Noto Naskh Arabic', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Reset & Prevent Horizontal Scrolling */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: #FDF8F5;
+      color: #3D2329;
+      font-family: 'Vazirmatn', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    /* Subtle Paper Texture Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image: radial-gradient(#C89D54 0.55px, transparent 0.55px), radial-gradient(#E8A598 0.55px, #FDF8F5 0.55px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Scene Transition Animations */
+    .scene {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ambient Floating Particles */
+    @keyframes floatParticle {
+      0%, 100% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0.35;
+      }
+      50% {
+        transform: translateY(-22px) translateX(10px) scale(1.15);
+        opacity: 0.75;
+      }
+    }
+
+    .particle {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatParticle var(--dur, 7s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Gentle Sway Animation for SVG Flowers & Leaves */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .sway-slow {
+      transform-origin: bottom center;
+      animation: gentleSway 5.5s ease-in-out infinite;
+    }
+
+    .sway-delayed {
+      transform-origin: bottom center;
+      animation: gentleSway 6.5s ease-in-out infinite 1.5s;
+    }
+
+    /* Butterfly Wing Flutter & Flight */
+    @keyframes wingFlapLeft {
+      0%, 100% { transform: scaleX(1) rotate(0deg); }
+      50% { transform: scaleX(0.35) rotate(-12deg); }
+    }
+
+    @keyframes wingFlapRight {
+      0%, 100% { transform: scaleX(1) rotate(0deg); }
+      50% { transform: scaleX(0.35) rotate(12deg); }
+    }
+
+    @keyframes butterflyGlide {
+      0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+      33% { transform: translate(12px, -14px) rotate(4deg); }
+      66% { transform: translate(-8px, -22px) rotate(-2deg); }
+    }
+
+    .butterfly-wrapper {
+      animation: butterflyGlide 7s ease-in-out infinite;
+    }
+
+    .wing-left {
+      transform-origin: 50% 50%;
+      animation: wingFlapLeft 0.55s ease-in-out infinite;
+    }
+
+    .wing-right {
+      transform-origin: 50% 50%;
+      animation: wingFlapRight 0.55s ease-in-out infinite;
+    }
+
+    /* Interactive Flower Bloom Transition */
+    .flower-petal-outer {
+      transform-origin: 60px 60px;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+      transform: scale(0.72) rotate(-15deg);
+    }
+
+    .flower-card.bloomed .flower-petal-outer {
+      transform: scale(1.06) rotate(0deg);
+    }
+
+    .flower-petal-inner {
+      transform-origin: 60px 60px;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s;
+      transform: scale(0.65) rotate(15deg);
+    }
+
+    .flower-card.bloomed .flower-petal-inner {
+      transform: scale(1.04) rotate(0deg);
+    }
+
+    /* Envelope Opening Effect */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Wish Lantern Rise Animation */
+    @keyframes lanternFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .lantern-idle {
+      animation: lanternFloat 4s ease-in-out infinite;
+    }
+
+    .lantern-released {
+      transform: translateY(-28px) scale(1.03);
+      box-shadow: 0 18px 40px -10px rgba(200, 157, 84, 0.45);
+      border-color: #C89D54;
+      background: linear-gradient(145deg, #FFFDFB 0%, #FDF2E6 100%);
+    }
+
+    /* Touch-friendly minimum target utility */
+    .touch-target {
+      min-height: 48px;
+      min-width: 48px;
+    }
+
+    /* Custom Scrollbar for Letter Card */
+    .letter-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .letter-scroll::-webkit-scrollbar-track {
+      background: rgba(232, 165, 152, 0.15);
+      border-radius: 10px;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: rgba(200, 157, 84, 0.5);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-blush/30 selection:text-plum">
+
+  <!-- Ambient Floating Light Particles (Lightweight CSS) -->
+  <div aria-hidden="true" id="ambient-particles">
+    <span class="particle w-2.5 h-2.5 bg-gold/30" style="top: 12%; right: 14%; --dur: 8s; --delay: 0s;"></span>
+    <span class="particle w-3 h-3 bg-blush/35" style="top: 28%; left: 10%; --dur: 9s; --delay: 1.2s;"></span>
+    <span class="particle w-2 h-2 bg-sage/35" style="top: 62%; right: 8%; --dur: 7.5s; --delay: 2.1s;"></span>
+    <span class="particle w-3.5 h-3.5 bg-gold/25" style="top: 78%; left: 16%; --dur: 10s; --delay: 0.7s;"></span>
+    <span class="particle w-2 h-2 bg-blush/40" style="top: 44%; right: 85%; --dur: 8.5s; --delay: 1.8s;"></span>
+  </div>
+
+  <!-- Desktop Decorative Corner Arabesque Ornaments (Visible on Tablet & Desktop) -->
+  <div aria-hidden="true" class="hidden md:block fixed top-4 right-4 w-28 h-28 lg:w-36 lg:h-36 pointer-events-none z-10 opacity-65 text-gold">
+    <svg viewBox="0 0 120 120" fill="none" class="w-full h-full">
+      <path d="M115 5H35C18.4315 5 5 18.4315 5 35V115" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <path d="M115 14H42C26.536 14 14 26.536 14 42V115" stroke="#E8A598" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="4" fill="#C89D54" fill-opacity="0.5"/>
+      <path d="M24 12C27 18 30 21 36 24C30 27 27 30 24 36C21 30 18 27 12 24C18 21 21 18 24 12Z" fill="#7A9A82" fill-opacity="0.45"/>
+    </svg>
+  </div>
+
+  <div aria-hidden="true" class="hidden md:block fixed top-4 left-4 w-28 h-28 lg:w-36 lg:h-36 pointer-events-none z-10 opacity-65 text-gold transform -scale-x-100">
+    <svg viewBox="0 0 120 120" fill="none" class="w-full h-full">
+      <path d="M115 5H35C18.4315 5 5 18.4315 5 35V115" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <path d="M115 14H42C26.536 14 14 26.536 14 42V115" stroke="#E8A598" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="4" fill="#C89D54" fill-opacity="0.5"/>
+      <path d="M24 12C27 18 30 21 36 24C30 27 27 30 24 36C21 30 18 27 12 24C18 21 21 18 24 12Z" fill="#7A9A82" fill-opacity="0.45"/>
+    </svg>
+  </div>
+
+  <!-- Top Subtle Progress & Header Bar -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-4 pt-4 pb-2 md:pt-6 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <!-- Small Golden Heart SVG Emblem -->
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cream border border-gold/40 shadow-sm text-blushDark">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </span>
+      <span class="text-xs sm:text-sm font-medium text-plumSoft tracking-wide">هدیه‌ای از صمیم قلب</span>
+    </div>
+
+    <!-- Step Indicator Pills -->
+    <div class="flex items-center gap-1.5 sm:gap-2" aria-label="پیشرفت بخش‌ها">
+      <button type="button" onclick="goToScene(0)" class="step-dot w-7 h-2.5 rounded-full bg-gold transition-all duration-300" aria-label="بخش اول: خوش‌آمدگویی"></button>
+      <button type="button" onclick="goToScene(1)" class="step-dot w-2.5 h-2.5 rounded-full bg-blush/40 transition-all duration-300" aria-label="بخش دوم: نامه عاشقانه"></button>
+      <button type="button" onclick="goToScene(2)" class="step-dot w-2.5 h-2.5 rounded-full bg-blush/40 transition-all duration-300" aria-label="بخش سوم: باغ مهربانی‌ها"></button>
+      <button type="button" onclick="goToScene(3)" class="step-dot w-2.5 h-2.5 rounded-full bg-blush/40 transition-all duration-300" aria-label="بخش چهارم: آرزوها"></button>
+    </div>
+  </header>
+
+  <!-- Main Interactive Multi-Scene Container -->
+  <main class="relative z-20 flex-1 w-full max-w-5xl mx-auto px-4 py-3 md:py-6 flex flex-col justify-center">
+
+    <!-- ========================================================= -->
+    <!-- SCENE 1: WELCOME / ورود (ONLY SCENE WITH ONE IMAGE)         -->
+    <!-- ========================================================= -->
+    <section id="scene-0" class="scene active flex-col items-center justify-center w-full" aria-labelledby="welcome-heading">
+      <div class="w-full bg-white/80 backdrop-blur-md border border-gold/30 rounded-3xl shadow-[0_20px_50px_-15px_rgba(61,35,41,0.12)] p-6 sm:p-8 md:p-12">
+        <!-- Responsive Grid: Stacked on Mobile, Balanced 2-Column on Desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+
+          <!-- Right Column (RTL First): Single Welcome Image Frame -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full p-2.5 bg-gradient-to-tr from-blush/50 via-gold/40 to-sage/40 shadow-lg">
+              <!-- Decorative Orbit Ring -->
+              <div class="absolute -inset-2 rounded-full border border-dashed border-gold/50 pointer-events-none"></div>
+
+              <div class="w-full h-full rounded-full overflow-hidden bg-cream relative">
+                <!-- STRICT RULE: THE ONLY IMAGE ON THE ENTIRE WEBSITE -->
+                <img
+                  src="flowr.jpg"
+                  alt="گل‌های بهاری لطیف به نشانه عشق و مهربانی مادر"
+                  class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x600/F7EFEA/3D2329?text=%D8%AA%D9%82%D8%AF%DB%8C%D9%85+%D8%A8%D9%87+%D9%85%D8%A7%D8%AF%D8%B1';"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-plum/20 via-transparent to-transparent pointer-events-none"></div>
+              </div>
+
+              <!-- Small Floating SVG Butterfly Accent near Frame -->
+              <div aria-hidden="true" class="butterfly-wrapper absolute -top-2 -left-1 w-11 h-11 text-gold drop-shadow-sm">
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                  <g class="wing-left">
+                    <path d="M31 32 C18 14, 4 18, 8 33 C11 43, 23 41, 31 35 Z" fill="#E8A598" stroke="#C89D54" stroke-width="1.5"/>
+                    <path d="M31 35 C20 40, 12 52, 22 55 C28 57, 31 45, 31 37 Z" fill="#F2C3B9" stroke="#C89D54" stroke-width="1.2"/>
+                  </g>
+                  <g class="wing-right">
+                    <path d="M33 32 C46 14, 60 18, 56 33 C53 43, 41 41, 33 35 Z" fill="#E8A598" stroke="#C89D54" stroke-width="1.5"/>
+                    <path d="M33 35 C44 40, 52 52, 42 55 C36 57, 33 45, 33 37 Z" fill="#F2C3B9" stroke="#C89D54" stroke-width="1.2"/>
+                  </g>
+                  <rect x="30.8" y="22" width="2.4" height="22" rx="1.2" fill="#3D2329"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Column (RTL Second): Typography & Open Gift CTA -->
+          <div class="md:col-span-7 text-center md:text-right flex flex-col items-center md:items-start">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream border border-blush/40 text-plumSoft text-xs sm:text-sm font-medium mb-4">
+              <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+              یک یادگاری کوچک برای قلب بزرگ تو
+            </span>
+
+            <h1 id="welcome-heading" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-plum leading-snug mb-4">
+              تقدیم به بهترین مادر دنیا
+            </h1>
+
+            <p class="text-base sm:text-lg text-plumSoft leading-relaxed mb-7 max-w-xl">
+              مامان جان، هیچ کلمه‌ای نمی‌تواند وسعت مهربانی و گرمای حضور تو را توصیف کند؛ اما این صفحه کوچک را با تمام عشق برایت ساختم تا لبخندی مهمان نگاه مهربانت شود.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+              <button
+                type="button"
+                onclick="goToScene(1)"
+                class="touch-target w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-l from-plum to-plumSoft text-ivory font-semibold text-base sm:text-lg shadow-lg shadow-plum/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer"
+              >
+                <span>باز کردن هدیه</span>
+                <!-- Gift Box SVG Icon -->
+                <svg class="w-5 h-5 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                  <rect x="2" y="7" width="20" height="5"></rect>
+                  <line x1="12" y1="22" x2="12" y2="7"></line>
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="hidden md:block text-xs text-plumSoft/70 mt-4">
+              راهنما: می‌توانید با کلیک یا کلیدهای جهت‌نما (چپ و راست) بین بخش‌ها جابه‌جا شوید.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCENE 2: HEARTFELT LETTER / نامه عاشقانه (NO PHOTOS)       -->
+    <!-- ========================================================= -->
+    <section id="scene-1" class="scene flex-col items-center justify-center w-full" aria-labelledby="letter-heading">
+      <div class="w-full bg-white/85 backdrop-blur-md border border-gold/35 rounded-3xl shadow-[0_20px_50px_-15px_rgba(61,35,41,0.12)] p-5 sm:p-8 md:p-10 relative overflow-hidden">
+
+        <!-- Swaying Botanical SVG Corner Flourish (Pure SVG, Zero Images) -->
+        <div aria-hidden="true" class="sway-slow absolute -bottom-4 -left-4 w-28 h-28 sm:w-36 sm:h-36 pointer-events-none opacity-45">
+          <svg viewBox="0 0 140 140" fill="none">
+            <path d="M20 135 C35 95, 65 65, 110 30" stroke="#7A9A82" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M45 102 C30 92, 22 78, 35 72 C48 66, 52 88, 45 102 Z" fill="#7A9A82"/>
+            <path d="M72 72 C88 76, 102 68, 98 56 C94 44, 76 56, 72 72 Z" fill="#95B39C"/>
+            <circle cx="112" cy="28" r="10" fill="#E8A598"/>
+            <circle cx="112" cy="28" r="4" fill="#C89D54"/>
+          </svg>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+          <!-- Section Title -->
+          <div class="text-center mb-6">
+            <span class="text-xs sm:text-sm font-medium text-sageDark tracking-wide">بخش اول • از دلِ من به قلبِ تو</span>
+            <h2 id="letter-heading" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-plum mt-1">
+              نامه‌ای برای فرشته‌ی زندگی‌ام
+            </h2>
+          </div>
+
+          <!-- Interactive Envelope Toggle Header -->
+          <div id="envelope-box" class="envelope-open transition-all duration-500">
+            <div class="flex items-center justify-center mb-4">
+              <button
+                type="button"
+                id="toggle-letter-btn"
+                onclick="toggleEnvelope()"
+                class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream border border-gold/50 text-plum text-sm font-medium hover:bg-blush/15 transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span id="toggle-letter-label">بستن پاکت نامه</span>
+              </button>
+            </div>
+
+            <!-- Parchment Letter Content -->
+            <div id="letter-parchment" class="transition-all duration-500 bg-gradient-to-b from-ivory to-cream/90 border border-gold/40 rounded-2xl p-5 sm:p-8 shadow-inner relative">
+              <!-- Decorative Top Divider SVG -->
+              <div aria-hidden="true" class="flex justify-center mb-5 text-gold">
+                <svg class="w-44 h-6" viewBox="0 0 200 24" fill="none">
+                  <line x1="10" y1="12" x2="78" y2="12" stroke="currentColor" stroke-width="1"/>
+                  <path d="M100 4 L106 12 L100 20 L94 12 Z" fill="#E8A598" stroke="currentColor" stroke-width="1"/>
+                  <circle cx="86" cy="12" r="2" fill="currentColor"/>
+                  <circle cx="114" cy="12" r="2" fill="currentColor"/>
+                  <line x1="122" y1="12" x2="190" y2="12" stroke="currentColor" stroke-width="1"/>
+                </svg>
+              </div>
+
+              <div class="letter-scroll max-h-[52vh] md:max-h-none overflow-y-auto pl-1 space-y-4 text-plum text-base sm:text-lg leading-loose text-justify">
+                <p class="font-serif font-bold text-xl text-plum">
+                  مادر عزیزتر از جانم، سلام...
+                </p>
+                <p>
+                  هر وقت به مسیر زندگی‌ام نگاه می‌کنم، ردپای مهربانی، صبوری و دعای خیر تو را در تمام لحظه‌های روشن و سخت آن می‌بینم. تو همان پناهگاه آرامی هستی که با یک لبخندت، تمام خستگی‌های دنیا از دلم بیرون می‌رود.
+                </p>
+                <p>
+                  یاد گرفته‌ام که عشقِ واقعی، بی‌قیدوشرط و بی‌توقع است؛ چون هر روز آن را در نگاه پرمهر تو، در نگرانی‌های مادرانه‌ات و در دست‌هایی که همیشه برای حمایت از من گشوده بوده، تماشا کرده‌ام.
+                </p>
+                <p>
+                  ممنونم که همیشه با صبر و حوصله پای حرف‌هایم نشستی، با شادی‌هایم خندیدی و در روزهای ابری، خورشیدِ خانه‌مان بودی. سایه‌ات همیشه بر سرمان مستدام باد.
+                </p>
+                <div class="pt-3 text-left font-serif text-lg sm:text-xl text-plumSoft font-semibold">
+                  با تمام عشق و احترام، فرزندت ♥
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene Navigation Buttons -->
+          <div class="mt-7 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="goToScene(0)"
+              class="touch-target inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-plum/20 bg-white text-plum font-medium text-sm sm:text-base hover:bg-cream transition-colors cursor-pointer"
+            >
+              <span>→ بازگشت</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="goToScene(2)"
+              class="touch-target inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-plum text-ivory font-medium text-sm sm:text-base shadow-md hover:bg-plumSoft transition-colors cursor-pointer"
+            >
+              <span>ورود به باغ مهربانی‌ها ←</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCENE 3: GARDEN OF QUALITIES / باغِ مهربانی‌ها (PURE SVG)  -->
+    <!-- ========================================================= -->
+    <section id="scene-2" class="scene flex-col items-center justify-center w-full" aria-labelledby="garden-heading">
+      <div class="w-full bg-white/85 backdrop-blur-md border border-gold/35 rounded-3xl shadow-[0_20px_50px_-15px_rgba(61,35,41,0.12)] p-5 sm:p-8 md:p-10 relative overflow-hidden">
+
+        <!-- Animated Fluttering SVG Butterfly -->
+        <div aria-hidden="true" class="butterfly-wrapper hidden sm:block absolute top-6 left-8 w-12 h-12 pointer-events-none">
+          <svg viewBox="0 0 64 64" class="w-full h-full">
+            <g class="wing-left">
+              <path d="M31 32 C18 14, 4 18, 8 33 C11 43, 23 41, 31 35 Z" fill="#7A9A82" fill-opacity="0.75" stroke="#C89D54" stroke-width="1.3"/>
+              <path d="M31 35 C20 40, 12 52, 22 55 C28 57, 31 45, 31 37 Z" fill="#A5C2AC" stroke="#C89D54" stroke-width="1.2"/>
+            </g>
+            <g class="wing-right">
+              <path d="M33 32 C46 14, 60 18, 56 33 C53 43, 41 41, 33 35 Z" fill="#7A9A82" fill-opacity="0.75" stroke="#C89D54" stroke-width="1.3"/>
+              <path d="M33 35 C44 40, 52 52, 42 55 C36 57, 33 45, 33 37 Z" fill="#A5C2AC" stroke="#C89D54" stroke-width="1.2"/>
+            </g>
+            <rect x="30.8" y="22" width="2.4" height="22" rx="1.2" fill="#3D2329"/>
+          </svg>
+        </div>
+
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <span class="text-xs sm:text-sm font-medium text-sageDark">بخش دوم • باغِ شکوفه‌های بهاری</span>
+          <h2 id="garden-heading" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-plum mt-1 mb-2">
+            باغِ مهربانی‌های تو
+          </h2>
+          <p class="text-sm sm:text-base text-plumSoft">
+            روی هر غنچه کلیک یا لمس کن تا شکوفا شود و یکی از زیبایی‌های وجودت را نشان دهد (<span id="bloom-counter" class="font-bold text-plum">۰ از ۴</span> شکوفا شده)
+          </p>
+        </div>
+
+        <!-- Interactive Blooming SVG Flowers Grid (2x2 on Tablet/Desktop, 1 col on tiny mobile or 2 cols on sm+) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
+
+          <!-- Flower Card 1: صبوری -->
+          <button
+            type="button"
+            onclick="toggleFlower(this, 0)"
+            aria-expanded="false"
+            class="flower-card touch-target group text-right bg-gradient-to-br from-ivory to-cream border border-blush/40 hover:border-gold rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4 cursor-pointer"
+          >
+            <!-- Custom SVG Flower 1 (Rose Blush) -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                <!-- Stem & Leaves -->
+                <path d="M60 72 Q58 95 60 115" stroke="#7A9A82" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <path d="M60 96 C44 92, 38 82, 46 77 C54 72, 58 86, 60 96 Z" fill="#7A9A82"/>
+                <path d="M60 90 C76 86, 82 76, 74 71 C66 66, 62 80, 60 90 Z" fill="#95B39C"/>
+                <!-- Outer Petals -->
+                <g class="flower-petal-outer">
+                  <circle cx="60" cy="34" r="16" fill="#E8A598"/>
+                  <circle cx="84" cy="52" r="16" fill="#E8A598"/>
+                  <circle cx="75" cy="78" r="16" fill="#E8A598"/>
+                  <circle cx="45" cy="78" r="16" fill="#E8A598"/>
+                  <circle cx="36" cy="52" r="16" fill="#E8A598"/>
+                </g>
+                <!-- Inner Petals -->
+                <g class="flower-petal-inner">
+                  <circle cx="60" cy="43" r="12" fill="#F4C5BC"/>
+                  <circle cx="75" cy="55" r="12" fill="#F4C5BC"/>
+                  <circle cx="69" cy="72" r="12" fill="#F4C5BC"/>
+                  <circle cx="51" cy="72" r="12" fill="#F4C5BC"/>
+                  <circle cx="45" cy="55" r="12" fill="#F4C5BC"/>
+                </g>
+                <!-- Golden Center -->
+                <circle cx="60" cy="58" r="10" fill="#C89D54"/>
+                <circle cx="57" cy="55" r="2.5" fill="#FFF8EB" opacity="0.8"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-plum">صبوریِ بی‌کران</h3>
+                <span class="flower-status text-xs px-2.5 py-0.5 rounded-full bg-blush/20 text-plumSoft">لمس کنید</span>
+              </div>
+              <p class="flower-desc hidden mt-2 text-sm sm:text-base text-plumSoft leading-relaxed">
+                در سخت‌ترین لحظه‌ها، آرامش و صبر تو مثل کوهی استوار تکیه‌گاه همه‌ی ما بوده است.
+              </p>
+            </div>
+          </button>
+
+          <!-- Flower Card 2: عشق بی‌قیدوشرط -->
+          <button
+            type="button"
+            onclick="toggleFlower(this, 1)"
+            aria-expanded="false"
+            class="flower-card touch-target group text-right bg-gradient-to-br from-ivory to-cream border border-blush/40 hover:border-gold rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4 cursor-pointer"
+          >
+            <!-- Custom SVG Flower 2 (Golden Blossom) -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                <path d="M60 72 Q62 95 60 115" stroke="#7A9A82" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <path d="M60 95 C43 90, 38 80, 46 75 C54 70, 58 85, 60 95 Z" fill="#7A9A82"/>
+                <path d="M60 88 C77 83, 82 73, 74 68 C66 63, 62 78, 60 88 Z" fill="#95B39C"/>
+                <g class="flower-petal-outer">
+                  <ellipse cx="60" cy="33" rx="11" ry="19" fill="#E5C687"/>
+                  <ellipse cx="85" cy="50" rx="19" ry="11" transform="rotate(-18 85 50)" fill="#E5C687"/>
+                  <ellipse cx="76" cy="78" rx="12" ry="18" transform="rotate(-35 76 78)" fill="#E5C687"/>
+                  <ellipse cx="44" cy="78" rx="12" ry="18" transform="rotate(35 44 78)" fill="#E5C687"/>
+                  <ellipse cx="35" cy="50" rx="19" ry="11" transform="rotate(18 35 50)" fill="#E5C687"/>
+                </g>
+                <g class="flower-petal-inner">
+                  <circle cx="60" cy="44" r="10" fill="#F5DFB0"/>
+                  <circle cx="74" cy="55" r="10" fill="#F5DFB0"/>
+                  <circle cx="68" cy="71" r="10" fill="#F5DFB0"/>
+                  <circle cx="52" cy="71" r="10" fill="#F5DFB0"/>
+                  <circle cx="46" cy="55" r="10" fill="#F5DFB0"/>
+                </g>
+                <circle cx="60" cy="58" r="10" fill="#D48374"/>
+                <circle cx="57" cy="55" r="2.5" fill="#FFF8EB" opacity="0.85"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-plum">عشقِ بی‌قیدوشرط</h3>
+                <span class="flower-status text-xs px-2.5 py-0.5 rounded-full bg-blush/20 text-plumSoft">لمس کنید</span>
+              </div>
+              <p class="flower-desc hidden mt-2 text-sm sm:text-base text-plumSoft leading-relaxed">
+                عشقی که هیچ انتظاری ندارد و تنها آرزویش خوشبختی و لبخند فرزندانش است.
+              </p>
+            </div>
+          </button>
+
+          <!-- Flower Card 3: لبخند آرامش‌بخش -->
+          <button
+            type="button"
+            onclick="toggleFlower(this, 2)"
+            aria-expanded="false"
+            class="flower-card touch-target group text-right bg-gradient-to-br from-ivory to-cream border border-blush/40 hover:border-gold rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4 cursor-pointer"
+          >
+            <!-- Custom SVG Flower 3 (Sage & Cream Lily) -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                <path d="M60 72 Q58 95 60 115" stroke="#5B7B63" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <path d="M60 94 C44 89, 39 79, 47 74 C55 69, 58 84, 60 94 Z" fill="#7A9A82"/>
+                <g class="flower-petal-outer">
+                  <path d="M60 58 C48 34, 54 20, 60 18 C66 20, 72 34, 60 58 Z" fill="#A5C2AC"/>
+                  <path d="M60 58 C82 42, 96 46, 98 52 C96 58, 82 64, 60 58 Z" fill="#A5C2AC"/>
+                  <path d="M60 58 C78 78, 76 92, 70 95 C64 94, 56 80, 60 58 Z" fill="#A5C2AC"/>
+                  <path d="M60 58 C42 78, 44 92, 50 95 C56 94, 64 80, 60 58 Z" fill="#A5C2AC"/>
+                  <path d="M60 58 C38 42, 24 46, 22 52 C24 58, 38 64, 60 58 Z" fill="#A5C2AC"/>
+                </g>
+                <g class="flower-petal-inner">
+                  <circle cx="60" cy="45" r="9" fill="#E8A598"/>
+                  <circle cx="72" cy="56" r="9" fill="#E8A598"/>
+                  <circle cx="66" cy="70" r="9" fill="#E8A598"/>
+                  <circle cx="54" cy="70" r="9" fill="#E8A598"/>
+                  <circle cx="48" cy="56" r="9" fill="#E8A598"/>
+                </g>
+                <circle cx="60" cy="58" r="9.5" fill="#C89D54"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-plum">لبخندِ آرامش‌بخش</h3>
+                <span class="flower-status text-xs px-2.5 py-0.5 rounded-full bg-blush/20 text-plumSoft">لمس کنید</span>
+              </div>
+              <p class="flower-desc hidden mt-2 text-sm sm:text-base text-plumSoft leading-relaxed">
+                صدای خنده‌ها و نگاه مهربانت، امن‌ترین پناهگاه دنیا برای آرام گرفتن دل من است.
+              </p>
+            </div>
+          </button>
+
+          <!-- Flower Card 4: فداکاری و بخشش -->
+          <button
+            type="button"
+            onclick="toggleFlower(this, 3)"
+            aria-expanded="false"
+            class="flower-card touch-target group text-right bg-gradient-to-br from-ivory to-cream border border-blush/40 hover:border-gold rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4 cursor-pointer"
+          >
+            <!-- Custom SVG Flower 4 (Plum & Rose Peony) -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                <path d="M60 72 Q62 95 60 115" stroke="#7A9A82" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <path d="M60 92 C76 87, 81 77, 73 72 C65 67, 62 82, 60 92 Z" fill="#7A9A82"/>
+                <g class="flower-petal-outer">
+                  <circle cx="60" cy="35" r="15" fill="#D48374"/>
+                  <circle cx="82" cy="50" r="15" fill="#D48374"/>
+                  <circle cx="74" cy="76" r="15" fill="#D48374"/>
+                  <circle cx="46" cy="76" r="15" fill="#D48374"/>
+                  <circle cx="38" cy="50" r="15" fill="#D48374"/>
+                </g>
+                <g class="flower-petal-inner">
+                  <circle cx="60" cy="43" r="11" fill="#F2C3B9"/>
+                  <circle cx="74" cy="54" r="11" fill="#F2C3B9"/>
+                  <circle cx="68" cy="70" r="11" fill="#F2C3B9"/>
+                  <circle cx="52" cy="70" r="11" fill="#F2C3B9"/>
+                  <circle cx="46" cy="54" r="11" fill="#F2C3B9"/>
+                </g>
+                <circle cx="60" cy="58" r="9.5" fill="#C89D54"/>
+                <circle cx="57" cy="55" r="2.5" fill="#FFF8EB" opacity="0.85"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-plum">فداکاریِ خاموش</h3>
+                <span class="flower-status text-xs px-2.5 py-0.5 rounded-full bg-blush/20 text-plumSoft">لمس کنید</span>
+              </div>
+              <p class="flower-desc hidden mt-2 text-sm sm:text-base text-plumSoft leading-relaxed">
+                همیشه پیش از خودت به فکر آسایش ما بودی؛ قدردان تمام ازخودگذشتگی‌هایت هستم.
+              </p>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Scene Navigation -->
+        <div class="mt-7 flex items-center justify-between gap-3 max-w-4xl mx-auto">
+          <button
+            type="button"
+            onclick="goToScene(1)"
+            class="touch-target inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-plum/20 bg-white text-plum font-medium text-sm sm:text-base hover:bg-cream transition-colors cursor-pointer"
+          >
+            <span>→ نامه عاشقانه</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="goToScene(3)"
+            class="touch-target inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-plum text-ivory font-medium text-sm sm:text-base shadow-md hover:bg-plumSoft transition-colors cursor-pointer"
+          >
+            <span>آرزوهای من برای تو ←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCENE 4: WISHES & FINALE / آرزوهای من برای تو (PURE SVG)    -->
+    <!-- ========================================================= -->
+    <section id="scene-3" class="scene flex-col items-center justify-center w-full" aria-labelledby="wishes-heading">
+      <div class="w-full bg-white/85 backdrop-blur-md border border-gold/35 rounded-3xl shadow-[0_20px_50px_-15px_rgba(61,35,41,0.12)] p-5 sm:p-8 md:p-10 relative overflow-hidden">
+
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <span class="text-xs sm:text-sm font-medium text-sageDark">بخش پایانی • دعا و آرزوهای قلبی</span>
+          <h2 id="wishes-heading" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-plum mt-1 mb-2">
+            آرزوهای من برای تو، مامان جان
+          </h2>
+          <p class="text-sm sm:text-base text-plumSoft">
+            هر فانوس آرزو را لمس کن تا روشن شود و به آسمان برود
+          </p>
+        </div>
+
+        <!-- 3 Interactive Wish Lantern Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto mb-8">
+
+          <!-- Wish Lantern 1 -->
+          <button
+            type="button"
+            onclick="releaseLantern(this)"
+            class="lantern-card lantern-idle touch-target text-center bg-cream/90 border border-blush/40 rounded-2xl p-5 sm:p-6 transition-all duration-500 flex flex-col items-center cursor-pointer"
+            style="animation-delay: 0s;"
+          >
+            <!-- Custom SVG Lantern -->
+            <div class="w-16 h-20 mb-3 text-gold">
+              <svg viewBox="0 0 64 80" class="w-full h-full">
+                <line x1="32" y1="2" x2="32" y2="12" stroke="#C89D54" stroke-width="2"/>
+                <rect x="22" y="12" width="20" height="5" rx="2" fill="#3D2329"/>
+                <path d="M18 17 L46 17 L42 58 L22 58 Z" fill="#F7EFEA" stroke="#C89D54" stroke-width="2"/>
+                <ellipse class="lantern-glow" cx="32" cy="38" rx="9" ry="13" fill="#E8A598" opacity="0.45"/>
+                <rect x="24" y="58" width="16" height="5" rx="2" fill="#3D2329"/>
+                <line x1="32" y1="63" x2="32" y2="74" stroke="#E8A598" stroke-width="2" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-plum mb-1.5">تندرستی و آرامش</h3>
+            <p class="text-sm text-plumSoft leading-relaxed">
+              آرزو می‌کنم همیشه تنت سالم، دلت آرام و لحظه‌هایت سرشار از عافیت و نشاط باشد.
+            </p>
+            <span class="lantern-badge mt-3 text-xs font-medium px-3 py-1 rounded-full bg-white text-plumSoft border border-gold/30">
+              لمس برای روشن کردن
+            </span>
+          </button>
+
+          <!-- Wish Lantern 2 -->
+          <button
+            type="button"
+            onclick="releaseLantern(this)"
+            class="lantern-card lantern-idle touch-target text-center bg-cream/90 border border-blush/40 rounded-2xl p-5 sm:p-6 transition-all duration-500 flex flex-col items-center cursor-pointer"
+            style="animation-delay: 0.8s;"
+          >
+            <div class="w-16 h-20 mb-3 text-gold">
+              <svg viewBox="0 0 64 80" class="w-full h-full">
+                <line x1="32" y1="2" x2="32" y2="12" stroke="#C89D54" stroke-width="2"/>
+                <rect x="22" y="12" width="20" height="5" rx="2" fill="#3D2329"/>
+                <path d="M18 17 L46 17 L42 58 L22 58 Z" fill="#F7EFEA" stroke="#C89D54" stroke-width="2"/>
+                <ellipse class="lantern-glow" cx="32" cy="38" rx="9" ry="13" fill="#E8A598" opacity="0.45"/>
+                <rect x="24" y="58" width="16" height="5" rx="2" fill="#3D2329"/>
+                <line x1="32" y1="63" x2="32" y2="74" stroke="#E8A598" stroke-width="2" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-plum mb-1.5">لبخندهای همیشگی</h3>
+            <p class="text-sm text-plumSoft leading-relaxed">
+              آرزو می‌کنم هیچ غمی به چشمان مهربانت راه پیدا نکند و لبخندت همیشه درخشان بماند.
+            </p>
+            <span class="lantern-badge mt-3 text-xs font-medium px-3 py-1 rounded-full bg-white text-plumSoft border border-gold/30">
+              لمس برای روشن کردن
+            </span>
+          </button>
+
+          <!-- Wish Lantern 3 -->
+          <button
+            type="button"
+            onclick="releaseLantern(this)"
+            class="lantern-card lantern-idle touch-target text-center bg-cream/90 border border-blush/40 rounded-2xl p-5 sm:p-6 transition-all duration-500 flex flex-col items-center cursor-pointer"
+            style="animation-delay: 1.5s;"
+          >
+            <div class="w-16 h-20 mb-3 text-gold">
+              <svg viewBox="0 0 64 80" class="w-full h-full">
+                <line x1="32" y1="2" x2="32" y2="12" stroke="#C89D54" stroke-width="2"/>
+                <rect x="22" y="12" width="20" height="5" rx="2" fill="#3D2329"/>
+                <path d="M18 17 L46 17 L42 58 L22 58 Z" fill="#F7EFEA" stroke="#C89D54" stroke-width="2"/>
+                <ellipse class="lantern-glow" cx="32" cy="38" rx="9" ry="13" fill="#E8A598" opacity="0.45"/>
+                <rect x="24" y="58" width="16" height="5" rx="2" fill="#3D2329"/>
+                <line x1="32" y1="63" x2="32" y2="74" stroke="#E8A598" stroke-width="2" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-plum mb-1.5">سایه‌ی پرمهر</h3>
+            <p class="text-sm text-plumSoft leading-relaxed">
+              آرزو می‌کنم سال‌های سال در کنار هم بخندیم و از گرمای وجودت دلگرم بمانیم.
+            </p>
+            <span class="lantern-badge mt-3 text-xs font-medium px-3 py-1 rounded-full bg-white text-plumSoft border border-gold/30">
+              لمس برای روشن کردن
+            </span>
+          </button>
+
+        </div>
+
+        <!-- Heartfelt Finale Banner -->
+        <div class="max-w-2xl mx-auto bg-gradient-to-l from-cream via-ivory to-cream border border-gold/45 rounded-2xl p-5 sm:p-7 text-center shadow-sm">
+          <p class="font-serif text-xl sm:text-2xl font-bold text-plum mb-2">
+            دوستت دارم، امروز و همیشه ♥
+          </p>
+          <p class="text-sm sm:text-base text-plumSoft mb-5">
+            تو زیباترین هدیه‌ی خداوند در زندگی من هستی.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="goToScene(0)"
+              class="touch-target inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-plum text-ivory font-medium text-sm sm:text-base shadow-md hover:bg-plumSoft transition-colors cursor-pointer"
+            >
+              <span>مرور دوباره از ابتدا</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Touch-Friendly Navigation Bar (Accessible on Mobile & Desktop) -->
+  <nav aria-label="منوی اصلی بخش‌ها" class="relative z-30 w-full max-w-2xl mx-auto px-4 pb-4 pt-1">
+    <div class="bg-white/90 backdrop-blur-md border border-gold/35 rounded-2xl shadow-lg p-1.5 grid grid-cols-4 gap-1">
+      <button
+        type="button"
+        onclick="goToScene(0)"
+        data-nav="0"
+        class="nav-btn touch-target rounded-xl py-2 px-1 flex flex-col items-center justify-center gap-1 text-xs font-semibold bg-plum text-ivory transition-all duration-200 cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        </svg>
+        <span>آغاز</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="goToScene(1)"
+        data-nav="1"
+        class="nav-btn touch-target rounded-xl py-2 px-1 flex flex-col items-center justify-center gap-1 text-xs font-medium text-plumSoft hover:bg-cream transition-all duration-200 cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        <span>نامه</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="goToScene(2)"
+        data-nav="2"
+        class="nav-btn touch-target rounded-xl py-2 px-1 flex flex-col items-center justify-center gap-1 text-xs font-medium text-plumSoft hover:bg-cream transition-all duration-200 cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5 1.2.7 2 2 2 3.5a4 4 0 0 1-8 0c0-1.5.8-2.8 2-3.5-1.2-.7-2-2-2-3.5a4 4 0 0 1 4-4z"></path>
+        </svg>
+        <span>باغ گل</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="goToScene(3)"
+        data-nav="3"
+        class="nav-btn touch-target rounded-xl py-2 px-1 flex flex-col items-center justify-center gap-1 text-xs font-medium text-plumSoft hover:bg-cream transition-all duration-200 cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>آرزوها</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    let currentScene = 0;
+    const totalScenes = 4;
+    const bloomedSet = new Set();
+
+    // Persian digit converter for counter display
+    function toPersianDigits(num) {
+      const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, (d) => persian[d]);
+    }
+
+    // Navigate smoothly between scenes
+    function goToScene(index) {
+      if (index < 0 || index >= totalScenes) return;
+
+      const scenes = document.querySelectorAll('.scene');
+      scenes.forEach((scene, idx) => {
+        if (idx === index) {
+          scene.classList.add('active');
+        } else {
+          scene.classList.remove('active');
+        }
+      });
+
+      currentScene = index;
+      updateNavigationUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Update top step pills and bottom navigation buttons
+    function updateNavigationUI() {
+      const dots = document.querySelectorAll('.step-dot');
+      dots.forEach((dot, idx) => {
+        if (idx === currentScene) {
+          dot.classList.remove('w-2.5', 'bg-blush/40');
+          dot.classList.add('w-7', 'bg-gold');
+        } else {
+          dot.classList.remove('w-7', 'bg-gold');
+          dot.classList.add('w-2.5', 'bg-blush/40');
+        }
+      });
+
+      const navBtns = document.querySelectorAll('.nav-btn');
+      navBtns.forEach((btn, idx) => {
+        if (idx === currentScene) {
+          btn.classList.add('bg-plum', 'text-ivory', 'font-semibold');
+          btn.classList.remove('text-plumSoft', 'font-medium');
+        } else {
+          btn.classList.remove('bg-plum', 'text-ivory', 'font-semibold');
+          btn.classList.add('text-plumSoft', 'font-medium');
+        }
+      });
+    }
+
+    // Scene 2: Toggle envelope letter open/closed
+    function toggleEnvelope() {
+      const box = document.getElementById('envelope-box');
+      const parchment = document.getElementById('letter-parchment');
+      const label = document.getElementById('toggle-letter-label');
+
+      const isOpen = box.classList.toggle('envelope-open');
+      if (isOpen) {
+        parchment.style.maxHeight = '1200px';
+        parchment.style.opacity = '1';
+        parchment.style.padding = '';
+        label.textContent = 'بستن پاکت نامه';
+      } else {
+        parchment.style.maxHeight = '0px';
+        parchment.style.opacity = '0';
+        parchment.style.overflow = 'hidden';
+        parchment.style.padding = '0px';
+        label.textContent = 'گشودن دوباره نامه';
+      }
+    }
+
+    // Scene 3: Interactive Blooming SVG Flower Cards
+    function toggleFlower(cardEl, flowerIndex) {
+      const isBloomed = cardEl.classList.toggle('bloomed');
+      const desc = cardEl.querySelector('.flower-desc');
+      const status = cardEl.querySelector('.flower-status');
+
+      cardEl.setAttribute('aria-expanded', String(isBloomed));
+
+      if (isBloomed) {
+        bloomedSet.add(flowerIndex);
+        desc.classList.remove('hidden');
+        status.textContent = 'شکوفا شد ✨';
+        status.classList.remove('bg-blush/20', 'text-plumSoft');
+        status.classList.add('bg-sage/25', 'text-sageDark', 'font-semibold');
+      } else {
+        bloomedSet.delete(flowerIndex);
+        desc.classList.add('hidden');
+        status.textContent = 'لمس کنید';
+        status.classList.add('bg-blush/20', 'text-plumSoft');
+        status.classList.remove('bg-sage/25', 'text-sageDark', 'font-semibold');
+      }
+
+      const counterEl = document.getElementById('bloom-counter');
+      if (counterEl) {
+        counterEl.textContent = `${toPersianDigits(bloomedSet.size)} از ۴`;
+      }
+    }
+
+    // Scene 4: Interactive Wish Lantern Release
+    function releaseLantern(lanternBtn) {
+      const isReleased = lanternBtn.classList.toggle('lantern-released');
+      const glow = lanternBtn.querySelector('.lantern-glow');
+      const badge = lanternBtn.querySelector('.lantern-badge');
+
+      if (isReleased) {
+        lanternBtn.classList.remove('lantern-idle');
+        if (glow) {
+          glow.setAttribute('fill', '#C89D54');
+          glow.setAttribute('opacity', '0.9');
+        }
+        if (badge) {
+          badge.textContent = 'آرزو روشن شد ✨';
+          badge.classList.remove('bg-white', 'text-plumSoft');
+          badge.classList.add('bg-gold', 'text-white');
+        }
+      } else {
+        lanternBtn.classList.add('lantern-idle');
+        if (glow) {
+          glow.setAttribute('fill', '#E8A598');
+          glow.setAttribute('opacity', '0.45');
+        }
+        if (badge) {
+          badge.textContent = 'لمس برای روشن کردن';
+          badge.classList.add('bg-white', 'text-plumSoft');
+          badge.classList.remove('bg-gold', 'text-white');
+        }
+      }
+    }
+
+    // Desktop Keyboard Navigation (RTL-aware: ArrowLeft advances forward, ArrowRight goes back)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        if (currentScene < totalScenes - 1) goToScene(currentScene + 1);
+      } else if (e.key === 'ArrowRight') {
+        if (currentScene > 0) goToScene(currentScene - 1);
+      }
+    });
+  </script>
+</body>
+</html>
